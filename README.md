@@ -1,59 +1,66 @@
 # Agentic-GRPO-LongHorizon
 
-Agentic-GRPO-LongHorizon is an engineering-focused reproduction project for long-horizon, multi-tool LLM agents on `tau-bench airline`.
+这是一个面向**长链路、多工具调用 Agent** 的工程化复现项目，实验环境基于 `tau-bench airline`。  
+仓库覆盖了从 baseline 评测、失败诊断、teacher 轨迹采集、Qwen SFT 数据构造、QLoRA 微调，到本地 serving 评测与 GRPO / DAPO-style 消融入口的完整实验链路。
 
-The repository covers the full experimental path from baseline evaluation, failure diagnosis, teacher trajectory collection, Qwen SFT data construction, QLoRA fine-tuning, and local serving evaluation, to GRPO / DAPO-style ablation entrypoints.
+## 项目内容
 
-## What this repository contains
+本仓库当前包含：
 
-- `tau-bench airline` baseline wrappers and result parsers
-- trajectory normalization, failure diagnosis, and action-level diff tools
-- teacher-only and teacher-student dataset builders
-- Qwen-compatible SFT message formatting and assistant-only / target-turn-only loss masking
-- QLoRA SFT training scripts
-- local base-vs-adapter evaluation harness
-- offline PRM-Lite scoring utilities
-- GRPO / DAPO-style experiment launchers and configuration scaffolding
+- `tau-bench airline` baseline wrapper 与结果解析
+- 轨迹标准化、失败诊断、action-level diff、failure taxonomy
+- teacher-only / teacher-student 数据构造
+- Qwen SFT 数据格式转换
+- assistant-only / target-turn-only loss mask
+- QLoRA SFT 训练脚本
+- base vs adapter 本地评测脚手架
+- PRM-Lite 离线过程奖励打分
+- GRPO / DAPO-style 消融脚本入口
 
-## What this repository does not contain
+本仓库当前不包含：
 
-- `tau-bench` source code
-- model weights or checkpoints
-- experiment outputs, logs, or generated datasets
-- automated vLLM process orchestration
+- `tau-bench` 源码
+- 模型权重、LoRA checkpoint、训练输出
+- 实验日志、生成数据集、评测产物
+- 自动化 vLLM 进程编排
 
-## Repository structure
+## 仓库结构
 
 ```text
 Agentic-GRPO-LongHorizon/
-├── configs/      # experiment and pipeline configs
-├── docs/         # design notes and experiment documentation
-├── scripts/      # runnable entry scripts
-├── src/          # Python package source
-├── tests/        # unit tests
-├── data/         # runtime data directory (gitkept, outputs ignored)
-├── outputs/      # runtime outputs directory (gitkept, outputs ignored)
+├── configs/      # 实验配置
+├── docs/         # 设计文档与实验说明
+├── scripts/      # 可直接运行的脚本入口
+├── src/          # Python 核心模块
+├── tests/        # 单元测试
+├── data/         # 运行时数据目录（默认不提交）
+├── outputs/      # 运行时输出目录（默认不提交）
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-## Environment setup
+说明：
 
-### 1. Install lightweight dependencies
+- `data/` 与 `outputs/` 默认只保留 `.gitkeep`
+- 仓库不提交模型文件、checkpoint、日志和实验产物
+
+## 环境准备
+
+### 1. 安装基础依赖
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Current base dependencies:
+当前基础依赖包括：
 
 - `pyyaml`
 - `pandas`
 - `tqdm`
 - `rich`
 
-### 2. Install tau-bench
+### 2. 安装 tau-bench
 
 ```bash
 git clone https://github.com/sierra-research/tau-bench
@@ -61,7 +68,7 @@ cd tau-bench
 pip install -e .
 ```
 
-The scripts usually assume the following layout:
+默认脚本通常假设目录结构如下：
 
 ```text
 RL/
@@ -69,21 +76,23 @@ RL/
 └── tau-bench/
 ```
 
-### 3. Optional dependencies
+### 3. 可选依赖
 
-For Stage 2.5 tokenization:
+#### Stage 2.5 / SFT tokenization
 
 ```bash
 pip install transformers accelerate
 ```
 
-For local OpenAI-compatible endpoint checks:
+#### 本地 OpenAI-compatible endpoint 检查
 
 ```bash
 pip install openai
 ```
 
-For Stage 3 QLoRA training, install the training stack in your own environment as needed:
+#### Stage 3 / QLoRA 训练
+
+训练环境请按需安装：
 
 - `torch`
 - `transformers`
@@ -91,9 +100,11 @@ For Stage 3 QLoRA training, install the training stack in your own environment a
 - `trl`
 - `bitsandbytes`
 
-## Quick start
+仓库没有把这些重依赖强行写进默认 `requirements.txt`，避免污染仅做数据处理或分析的环境。
 
-### Stage 1: baseline evaluation
+## 快速开始
+
+### Stage 1：baseline 评测
 
 ```bash
 python scripts/run_stage1_airline.py --config configs/stage1_airline_api.yaml
@@ -103,7 +114,7 @@ python scripts/analyze_stage1_results.py \
   --output outputs/stage1_airline_api/summary.json
 ```
 
-### Stage 2: teacher trajectory dataset building
+### Stage 2：teacher 数据构造
 
 ```bash
 python scripts/build_stage2_teacher_dataset.py \
@@ -112,21 +123,21 @@ python scripts/build_stage2_teacher_dataset.py \
   --output-dir data/stage2
 ```
 
-### Stage 2.5: Qwen SFT format conversion
+### Stage 2.5：Qwen SFT 格式转换
 
 ```bash
 python scripts/build_qwen_sft_format.py \
   --config configs/stage2_5_qwen_sft.yaml
 ```
 
-### Stage 3: QLoRA SFT
+### Stage 3：QLoRA SFT
 
 ```bash
 python scripts/train_qwen_sft.py \
   --config configs/stage3_qwen_qlora_sft.yaml
 ```
 
-### Stage 3.5: base vs adapter evaluation
+### Stage 3.5：base vs adapter 评测
 
 ```bash
 python scripts/run_stage3_5_eval.py \
@@ -134,7 +145,7 @@ python scripts/run_stage3_5_eval.py \
   --run-diagnostics
 ```
 
-### Stage 4: GRPO / DAPO-style ablations
+### Stage 4：GRPO / DAPO-style 消融
 
 ```bash
 python scripts/run_stage4_grpo_ablation.py \
@@ -142,7 +153,7 @@ python scripts/run_stage4_grpo_ablation.py \
   --variants vanilla_grpo turn_discount prm_lite
 ```
 
-DAPO-style example:
+DAPO-style 示例：
 
 ```bash
 python scripts/run_stage4_grpo_ablation.py \
@@ -155,55 +166,57 @@ python scripts/run_stage4_grpo_ablation.py \
   --dpao-max-model-len 3072
 ```
 
-## Key implementation points
+## 关键实现点
 
-### Action-aware SFT construction
+### 1. Action-aware SFT 数据构造
 
-The repository includes action-aware trajectory decomposition for long-horizon tool-use SFT.  
-Instead of training only on full successful conversations, the pipeline can derive targeted supervision samples around:
+仓库支持将完整成功轨迹拆解为关键决策点监督样本，而不是只做 full trajectory imitation。  
+重点覆盖：
 
-- tool selection
-- write-action argument generation
-- confirmation before write
-- continue-vs-stop decisions
-- multi-object completion
-- no-extra-write boundaries
+- 工具选择
+- 写操作参数生成
+- 写前确认
+- 继续执行 vs 提前结束
+- 多对象完成
+- no-extra-write / stop-boundary
 
-Relevant files:
+相关脚本：
 
 - [scripts/build_action_aware_sft.py](D:/BaiduNetdiskDownload/aaaa_now/RL/Agentic-GRPO-LongHorizon/scripts/build_action_aware_sft.py)
 - [scripts/check_sft_message_integrity.py](D:/BaiduNetdiskDownload/aaaa_now/RL/Agentic-GRPO-LongHorizon/scripts/check_sft_message_integrity.py)
 
-### Assistant-only / target-turn-only masking
+### 2. Assistant-only / Target-turn-only Mask
 
-The SFT pipeline implements render-twice-diff masking for multi-turn tool-use chat data.  
-It supports:
+针对多轮工具调用场景下 Qwen chat template 的 token 边界问题，仓库实现了：
 
-- assistant-only masking
-- target-turn-only masking through `target_assistant_turn_indices`
+- `Render-Twice-Diff` assistant-only mask
+- 基于 `target_assistant_turn_indices` 的 target-turn-only supervision
 
-Relevant files:
+相关模块：
 
 - [src/agentic_grpo_lh/sft/mask_builder.py](D:/BaiduNetdiskDownload/aaaa_now/RL/Agentic-GRPO-LongHorizon/src/agentic_grpo_lh/sft/mask_builder.py)
 - [scripts/build_qwen_sft_format.py](D:/BaiduNetdiskDownload/aaaa_now/RL/Agentic-GRPO-LongHorizon/scripts/build_qwen_sft_format.py)
 
-### PRM-Lite
+### 3. PRM-Lite
 
-The repository also includes an offline PRM-Lite scorer for process-level diagnostics and reward design.
+仓库包含离线版 `PRM-Lite` 过程奖励打分器，用于：
 
-Relevant files:
+- 给失败轨迹打可解释过程分
+- 为后续 GRPO 奖励设计提供依据
+
+相关模块：
 
 - [src/agentic_grpo_lh/reward/prm_lite.py](D:/BaiduNetdiskDownload/aaaa_now/RL/Agentic-GRPO-LongHorizon/src/agentic_grpo_lh/reward/prm_lite.py)
 - [scripts/score_trajectories_with_prm_lite.py](D:/BaiduNetdiskDownload/aaaa_now/RL/Agentic-GRPO-LongHorizon/scripts/score_trajectories_with_prm_lite.py)
 
-## Tests
+## 测试
 
 ```bash
 pytest -q tests
 ```
 
-Current tests cover:
+当前测试主要覆盖：
 
-- action-aware SFT sample generation
-- SFT message integrity checks
-- target-only mask behavior
+- action-aware SFT 样本生成
+- SFT message integrity 检查
+- target-only mask 行为
