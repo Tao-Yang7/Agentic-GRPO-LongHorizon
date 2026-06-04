@@ -1,0 +1,36 @@
+input_messages: data/sft/qwen/qwen_sft_messages.jsonl
+model_name_or_path: /data/tyang/models/Qwen2.5-7B-Instruct
+output_dir: outputs/stage3/qwen2_5_7b_lora_sft
+debug_dir: data/sft/debug
+tuning_method: lora
+max_length: 16384
+truncate_long_examples: false
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+learning_rate: 2.0e-4
+weight_decay: 0.0
+num_train_epochs: 1
+max_steps: 3
+warmup_ratio: 0.03
+logging_steps: 1
+save_steps: 1
+save_total_limit: 2
+bf16: true
+fp16: false
+gradient_checkpointing: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+report_to: none
+ddp_find_unused_parameters: false
+sample_limit: null
+save_only_model: false
+seed: 42

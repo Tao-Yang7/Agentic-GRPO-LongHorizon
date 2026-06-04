@@ -1,0 +1,11 @@
+input_sft_messages: data/stage2_action_aware_50tasks/mixed_sft_messages.jsonl
+output_dir: data/sft/qwen_action_aware_50tasks_notrunc
+debug_dir: data/sft/debug_action_aware_50tasks_notrunc
+model_name_or_path: /data/tyang/models/Qwen2.5-7B-Instruct
+max_length: 9216
+format: qwen_chat
+mask_strategy: render_twice_diff
+include_tool_calls: true
+include_tool_observations: true
+truncate_long_examples: false
+preview_examples: 5

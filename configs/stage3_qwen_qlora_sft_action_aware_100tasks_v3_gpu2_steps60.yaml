@@ -1,0 +1,17 @@
+model_name_or_path: /data/tyang/models/Qwen2.5-7B-Instruct
+train_data_path: data/sft/qwen_action_aware_100tasks_v3_notrunc/qwen_sft_tokenized_preview.jsonl
+output_dir: outputs/stage3_qwen_qlora_sft_action_aware_100tasks_v3_gpu2_steps60
+max_length: 9216
+truncate_long_examples: false
+num_train_epochs: 1
+max_steps: 60
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+learning_rate: 0.0001
+bf16: true
+load_in_4bit: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+save_steps: 30
+logging_steps: 1

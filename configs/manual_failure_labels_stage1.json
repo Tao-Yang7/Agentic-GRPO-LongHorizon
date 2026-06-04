@@ -1,0 +1,30 @@
+{
+  "0": {
+    "labels": [
+      "wrong_tool_argument",
+      "domain_rule_error",
+      "payment_miscalculation",
+      "baggage_rule_error"
+    ],
+    "notes": "Gold member economy has 3 free bags; agent charged one nonfree baggage and overcharged the credit card."
+  },
+  "1": {
+    "labels": [
+      "task_goal_misunderstanding",
+      "over_execution",
+      "user_simulator_drift",
+      "wrong_date_context"
+    ],
+    "notes": "Expected only cancel_reservation Z7GOZK, but agent additionally booked a new flight on the wrong date context."
+  },
+  "2": {
+    "labels": [
+      "policy_violation",
+      "partial_completion",
+      "multi_reservation_planning_failure",
+      "wrong_tool_sequence",
+      "premature_final_response"
+    ],
+    "notes": "Expected updates for 5 reservations and total savings 23553; agent updated only one reservation and wrote before confirmation."
+  }
+}

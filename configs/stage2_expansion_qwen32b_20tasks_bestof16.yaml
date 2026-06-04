@@ -1,0 +1,13 @@
+project_name: Agentic-GRPO-LongHorizon
+tau_bench_dir: ../tau-bench
+env: airline
+agent_strategy: tool-calling
+agent_model: qwen-32b
+agent_provider: openai
+user_model: qwen-32b
+user_provider: openai
+user_strategy: llm
+task_ids: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+num_trials: 16
+max_concurrency: 1
+output_dir: data/stage2_expanded_qwen32b_20tasks_bestof16

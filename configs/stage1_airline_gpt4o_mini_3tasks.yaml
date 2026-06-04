@@ -1,0 +1,13 @@
+project_name: Agentic-GRPO-LongHorizon
+tau_bench_dir: ../tau-bench
+env: airline
+agent_strategy: tool-calling
+agent_model: gpt-4o-mini
+agent_provider: openai
+user_model: gpt-4o-mini
+user_provider: openai
+user_strategy: llm
+task_ids: [0, 1, 2]
+num_trials: 1
+max_concurrency: 2
+output_dir: outputs/stage1_airline_gpt4o_mini_3tasks

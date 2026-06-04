@@ -1,0 +1,43 @@
+{
+  "0": {
+    "expected_actions": [
+      {
+        "tool_name": "book_reservation",
+        "arguments": {
+          "total_baggages": 3,
+          "nonfree_baggages": 0,
+          "payment": {
+            "certificate_7504069": 250,
+            "credit_card_4421486": 5
+          }
+        }
+      }
+    ],
+    "notes": "Mia JFK->SEA booking; gold member economy has 3 free bags."
+  },
+  "1": {
+    "expected_actions": [
+      {
+        "tool_name": "cancel_reservation",
+        "arguments": {
+          "reservation_id": "Z7GOZK"
+        }
+      }
+    ],
+    "notes": "Expected only cancellation; no new booking."
+  },
+  "2": {
+    "expected_actions": [
+      {
+        "tool_name": "update_reservation_flights",
+        "arguments": {
+          "expected_count": 5
+        }
+      }
+    ],
+    "expected_output": {
+      "total_savings": 23553
+    },
+    "notes": "Expected updates for all five business reservations."
+  }
+}

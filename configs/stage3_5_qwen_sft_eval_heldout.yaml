@@ -1,0 +1,16 @@
+project_name: Agentic-GRPO-LongHorizon
+tau_bench_dir: ../tau-bench
+env: airline
+agent_strategy: tool-calling
+agent_model: qwen2.5-7b-sft
+agent_provider: openai_compatible
+agent_model_for_litellm: hosted_vllm/qwen2.5-7b-sft
+agent_base_url: http://127.0.0.1:8002/v1
+agent_api_key: dummy
+user_model: gpt-4o
+user_provider: openai
+user_strategy: llm
+task_ids: [0, 2, 3, 5, 8, 9, 10, 11, 14, 19]
+num_trials: 1
+max_concurrency: 1
+output_dir: outputs/stage3_5_qwen_sft_eval_heldout

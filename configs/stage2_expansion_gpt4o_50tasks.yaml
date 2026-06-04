@@ -1,0 +1,13 @@
+project_name: Agentic-GRPO-LongHorizon
+tau_bench_dir: ../tau-bench
+env: airline
+agent_strategy: tool-calling
+agent_model: gpt-4o
+agent_provider: openai
+user_model: gpt-4o
+user_provider: openai
+user_strategy: llm
+task_ids: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+num_trials: 1
+max_concurrency: 2
+output_dir: outputs/stage2_expansion_gpt4o_50tasks

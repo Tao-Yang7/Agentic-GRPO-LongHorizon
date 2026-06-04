@@ -1,0 +1,11 @@
+input_sft_messages: data/stage2_seen_aligned_strict/strict_filtered_sft_messages.jsonl
+output_dir: data/sft/qwen_seen_aligned_strict
+debug_dir: data/sft/debug_seen_aligned_strict
+model_name_or_path: /data/tyang/models/Qwen2.5-7B-Instruct
+max_length: 9216
+format: qwen_chat
+mask_strategy: render_twice_diff
+include_tool_calls: true
+include_tool_observations: true
+truncate_long_examples: false
+preview_examples: 5

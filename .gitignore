@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Virtual env
+.venv/
+venv/
+env/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env
+.env.*
+
+# Runtime artifacts
+logs/
+tmp_*.py
+*.log
+*.pid
+*.out
+
+# Experiment artifacts (keep folders via .gitkeep)
+data/**
+!data/.gitkeep
+outputs/**
+!outputs/.gitkeep
+configs/generated_*.yaml
+
+# Large model / checkpoints
+*.pt
+*.bin
+*.safetensors
+*.ckpt

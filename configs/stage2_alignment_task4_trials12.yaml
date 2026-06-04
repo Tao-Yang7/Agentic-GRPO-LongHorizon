@@ -1,0 +1,13 @@
+project_name: Agentic-GRPO-LongHorizon
+tau_bench_dir: ../tau-bench
+env: airline
+agent_strategy: tool-calling
+agent_model: gpt-4o
+agent_provider: openai
+user_model: gpt-4o
+user_provider: openai
+user_strategy: llm
+task_ids: [4]
+num_trials: 12
+max_concurrency: 2
+output_dir: outputs/stage2_alignment_task4_trials12
